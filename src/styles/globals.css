@@ -1,0 +1,45 @@
+/* Global styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f7f9fc;
+  color: #1a202c;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: #3182ce;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+button {
+  @apply px-4 py-2 rounded-lg font-semibold shadow-md;
+  background-color: #3182ce;
+  color: #fff;
+  &:hover {
+    background-color: #2b6cb0;
+  }
+  &:disabled {
+    background-color: #a0aec0;
+    cursor: not-allowed;
+  }
+}
+
+input, textarea {
+  @apply border border-gray-300 rounded-md px-3 py-2;
+  width: 100%;
+  &:focus {
+    outline: none;
+    border-color: #3182ce;
+    box-shadow: 0 0 0 1px #3182ce;
+  }
+}
+
+/* Add more global styles as needed */

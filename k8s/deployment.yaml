@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enterprise-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: enterprise-app
+  template:
+    metadata:
+      labels:
+        app: enterprise-app
+    spec:
+      containers:
+      - name: enterprise-app
+        image: enterprise-app:latest
+        ports:
+        - containerPort: 3000
+        envFrom:
+        - configMapRef:
+            name: enterprise-app-config
+        - secretRef:
+            name: enterprise-app-secrets
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: enterprise-app-service
+spec:
+  type: LoadBalancer
+  ports:
+    - port: 80
+      targetPort: 3000
+  selector:
+    app: enterprise-app
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: enterprise-app-config
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: enterprise-app-secrets

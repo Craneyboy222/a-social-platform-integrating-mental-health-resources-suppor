@@ -1,0 +1,35 @@
+/* Component styles */
+
+.header {
+  @apply bg-white shadow-md;
+}
+
+.footer {
+  @apply bg-gray-800 text-gray-100;
+}
+
+.card {
+  @apply bg-white rounded-lg shadow-lg p-4;
+}
+
+.modal {
+  @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center;
+}
+
+.alert {
+  @apply border-l-4 p-4;
+  &.info {
+    @apply border-blue-500 bg-blue-100 text-blue-700;
+  }
+  &.success {
+    @apply border-green-500 bg-green-100 text-green-700;
+  }
+  &.warning {
+    @apply border-yellow-500 bg-yellow-100 text-yellow-700;
+  }
+  &.error {
+    @apply border-red-500 bg-red-100 text-red-700;
+  }
+}
+
+/* Add more component styles as needed */

@@ -1,0 +1,48 @@
+load_balancing:
+  type: application
+  listeners:
+    - protocol: HTTP
+      port: 80
+  target_groups:
+    - name: my-target-group
+      instance_count: auto-scaling
+      instance_type: t2.micro
+      health_check:
+        path: /
+auto_scaling:
+  min_size: 2
+  max_size: 10
+  scaling_policies:
+    - type: cpu
+      threshold: 80
+      adjustment: 2
+
+cdn:
+  distribution:
+    origin:
+      domain_name: myapp.s3.amazonaws.com
+    enabled: true
+    default_cache_behavior:
+      allowed_methods: [GET, HEAD]
+      cached_methods: [GET, HEAD]
+      target_origin_id: s3-myapp-bucket
+      viewer_protocol_policy: redirect-to-https
+
+monitoring:
+  new_relic:
+    application_name: my-enterprise-app
+    license_key: YOUR_NEW_RELIC_LICENSE_KEY
+performance_testing:
+  tool: k6
+  scenarios:
+    default:
+      executor: ramping-vus
+      startVUs: 0
+      stages:
+        - duration: 5m
+          target: 100
+        - duration: 10m
+          target: 200
+        - duration: 5m
+          target: 0
+      gracefulRampDown: 30s

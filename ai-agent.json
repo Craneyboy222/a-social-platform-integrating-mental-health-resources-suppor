@@ -1,0 +1,7 @@
+{
+  "agentType": "enterprise",
+  "capabilities": ["nlp", "recommendation", "prediction"],
+  "integrationEndpoints": {
+    "analytics": "https://api.analytics.example.com"
+  }
+}
